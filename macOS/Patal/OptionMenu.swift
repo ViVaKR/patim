@@ -34,6 +34,16 @@ class OptionMenu {
             menu.addItem(item)
         }
 
+        // 자판표는 신세벌식 P2 에서만 제공
+        if layout is Han3ShinP2Layout {
+            menu.addItem(NSMenuItem.separator())
+            let keymapItem = NSMenuItem()
+            keymapItem.title = "자판표 보기/닫기"
+            keymapItem.action = #selector(InputController.toggleKeymap(_:))
+            keymapItem.isEnabled = true
+            menu.addItem(keymapItem)
+        }
+
         // 구분선 추가
         let separator = NSMenuItem.separator()
         menu.addItem(separator)
@@ -51,5 +61,57 @@ class OptionMenu {
         }
         versionItem.isEnabled = false  // 클릭 불가, 표시만
         menu.addItem(versionItem)
+    }
+}
+
+extension InputController {
+    @objc func toggleKeymap(_ sender: Any?) {
+        DispatchQueue.main.async {
+            KeymapPanel.shared.toggle()
+        }
+    }
+}
+
+/// 자판을 익힐 때 띄워 두는 자판표 창. 입력 중인 앱의 포커스를 가져오지 않는다.
+@MainActor
+final class KeymapPanel {
+    static let shared = KeymapPanel()
+    private var panel: NSPanel?
+
+    func toggle() {
+        if let panel, panel.isVisible {
+            panel.orderOut(nil)
+            return
+        }
+        if panel == nil {
+            panel = makePanel()
+        }
+        panel?.orderFrontRegardless()
+    }
+
+    private func makePanel() -> NSPanel? {
+        guard let image = Bundle.main.image(forResource: "keymap-shin-p2") else { return nil }
+        let size = NSSize(width: 780, height: 585)
+        let panel = NSPanel(
+            contentRect: NSRect(origin: .zero, size: size),
+            styleMask: [.titled, .closable, .resizable, .utilityWindow, .nonactivatingPanel],
+            backing: .buffered,
+            defer: false)
+        let view = NSImageView(frame: NSRect(origin: .zero, size: size))
+        image.size = size
+        view.image = image
+        view.imageScaling = .scaleProportionallyUpOrDown
+        view.autoresizingMask = [.width, .height]
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        view.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+        panel.contentView = view
+        panel.contentAspectRatio = size
+        panel.title = "신세벌식 P2 자판표"
+        panel.level = .floating
+        panel.hidesOnDeactivate = false
+        panel.isReleasedWhenClosed = false
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        panel.center()
+        return panel
     }
 }

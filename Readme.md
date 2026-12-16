@@ -79,3 +79,44 @@
 - [macSKK 입력기](https://github.com/mtgto/macSKK)
 - [글걸이](https://pat.im/category/한글%20자판)
 - [한글과 유니코드](https://gist.github.com/soomtong/b51861a440e0bfdc58008deb8078d465)
+
+## 개발: 지우고, 고치고, 설치하기
+
+모든 명령은 `Makefile` 이 있는 폴더에서 실행합니다. Xcode 가 필요합니다.
+
+### 1. 패키지로 설치한 팥알 지우기 (처음 한 번)
+
+먼저 입력 소스를 ABC 나 두벌식으로 바꿉니다.
+
+```bash
+make remove-root                                        # /Library 의 앱 삭제 (암호 필요)
+sudo pkgutil --forget com.soomtong.inputmethod.Patal    # 설치 기록 삭제 (없으면 무시)
+make kill
+```
+
+### 2. 고치고 시험하기
+
+```bash
+make test
+```
+
+### 3. 직접 빌드한 것 설치하기
+
+```bash
+make install-debug    # ~/Library/Input Methods 에 설치
+```
+
+처음에는 로그아웃 후 다시 로그인하고, 시스템 설정 > 키보드 > 입력 소스에서 팥알 자판을 추가합니다.
+메뉴 아래의 버전 옆 커밋 번호로 어느 빌드인지 확인합니다.
+
+### 4. 저장하기
+
+```bash
+git add -A
+git commit -m "Add keymap panel"
+git push
+```
+
+### 자판표 보기
+
+`신세벌식 P2` 를 고른 뒤 입력 메뉴에서 `자판표 보기/닫기` 를 누릅니다.
