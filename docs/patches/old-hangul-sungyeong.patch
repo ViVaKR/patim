@@ -1,0 +1,46 @@
+diff --git a/macOS/Patal/HangulCode.swift b/macOS/Patal/HangulCode.swift
+index 9f7231b..dd32e35 100644
+--- a/macOS/Patal/HangulCode.swift
++++ b/macOS/Patal/HangulCode.swift
+@@ -112,6 +112,7 @@ enum 초성: unichar {
+     case 피읖 = 0x1111
+     case 히읗 = 0x1112
+     // 옛 첫소리
++    case 순경음비읍 = 0x112B
+     case 반시옷 = 0x1140
+     case 옛이응 = 0x114C
+     case 여린히읗 = 0x1159
+@@ -126,6 +127,7 @@ enum 초성: unichar {
+     case 정치쌍지읒 = 0x1151
+     case 치두치읓 = 0x1154
+     case 정치치읓 = 0x1155
++    case 순경음피읖 = 0x1157
+     case 채움 = 0x115F
+ }
+ 
+diff --git a/macOS/Patal/Layouts/Han3ShinP2.swift b/macOS/Patal/Layouts/Han3ShinP2.swift
+index 0210ef8..887c228 100644
+--- a/macOS/Patal/Layouts/Han3ShinP2.swift
++++ b/macOS/Patal/Layouts/Han3ShinP2.swift
+@@ -485,6 +485,8 @@ struct Han3ShinP2Layout: HangulAutomata {
+ 
+     /// 옛한글 조합 (pat.im/1231): 아래아 옵션이 켜져 있을 때만 적용
+     private static let _옛첫소리: [String: 초성] = [
++        ";j": .순경음비읍,
++        "pj": .순경음피읖,
+         "kn": .반시옷,
+         "kj": .옛이응,
+         "km": .여린히읗,
+diff --git a/macOS/PatalTests/Processors/OldHangulTests.swift b/macOS/PatalTests/Processors/OldHangulTests.swift
+index 607aafd..518fb6a 100644
+--- a/macOS/PatalTests/Processors/OldHangulTests.swift
++++ b/macOS/PatalTests/Processors/OldHangulTests.swift
+@@ -33,6 +33,8 @@ struct OldHangulTests {
+     @Test(
+         "추가 첫소리 조합",
+         arguments: [
++            (";j", UInt32(0x112B)),
++            ("pj", UInt32(0x1157)),
+             ("kn", UInt32(0x1140)),
+             ("kj", UInt32(0x114C)),
+             ("km", UInt32(0x1159)),

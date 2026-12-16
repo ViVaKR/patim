@@ -4,4 +4,7 @@
    <FileRef
       location = "group:macOS/Patal.xcodeproj">
    </FileRef>
+   <FileRef
+      location = "group:docs">
+   </FileRef>
 </Workspace>

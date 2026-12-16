@@ -1,0 +1,38 @@
+diff --git a/macOS/Patal/Layouts/Han3ShinP2.swift b/macOS/Patal/Layouts/Han3ShinP2.swift
+index 0e56cb5..0210ef8 100644
+--- a/macOS/Patal/Layouts/Han3ShinP2.swift
++++ b/macOS/Patal/Layouts/Han3ShinP2.swift
+@@ -535,7 +535,17 @@ struct Han3ShinP2Layout: HangulAutomata {
+         return jungsung.rawValue
+     }
+ 
++    /// 옛한글 방점: 아래아 옵션이 켜져 있으면 기호보다 우선한다
++    private static let _방점: [String: String] = [
++        "Y": "\u{302F}",  // 〯 두 점 (상성)
++        "U": "\u{302E}",  // 〮 한 점 (거성)
++    ]
++
+     func pickNonSyllable(by char: String) -> String? {
++        if has아래아, let mark = Self._방점[char] {
++            return mark
++        }
++
+         if has수정기호 {
+             if let nonSyllable = nonSyllableMapWith수정기호[char] {
+                 return nonSyllable
+diff --git a/macOS/PatalTests/Processors/OldHangulTests.swift b/macOS/PatalTests/Processors/OldHangulTests.swift
+index 4c7850e..607aafd 100644
+--- a/macOS/PatalTests/Processors/OldHangulTests.swift
++++ b/macOS/PatalTests/Processors/OldHangulTests.swift
+@@ -62,4 +62,11 @@ struct OldHangulTests {
+     mutating func allJongsung(keys: String, code: UInt32) {
+         #expect(type(["j", "f"] + keys.map { String($0) }) == [0x110B, 0x1161, code])
+     }
++
++    @Test("방점은 음절 뒤에 붙는다", arguments: [("Y", "\u{302F}"), ("U", "\u{302E}")])
++    func toneMark(key: String, mark: String) {
++        _ = type(["j", "f"])
++        processor.rawChar = key
++        #expect(processor.flushCommit() == ["아", mark])
++    }
+ }

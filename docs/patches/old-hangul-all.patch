@@ -1,0 +1,141 @@
+diff --git a/macOS/Patal/HangulCode.swift b/macOS/Patal/HangulCode.swift
+index c5cccc3..9f7231b 100644
+--- a/macOS/Patal/HangulCode.swift
++++ b/macOS/Patal/HangulCode.swift
+@@ -113,6 +113,19 @@ enum 초성: unichar {
+     case 히읗 = 0x1112
+     // 옛 첫소리
+     case 반시옷 = 0x1140
++    case 옛이응 = 0x114C
++    case 여린히읗 = 0x1159
++    case 쌍히읗 = 0x1158
++    case 치두시옷 = 0x113C
++    case 치두쌍시옷 = 0x113D
++    case 정치시옷 = 0x113E
++    case 정치쌍시옷 = 0x113F
++    case 치두지읒 = 0x114E
++    case 치두쌍지읒 = 0x114F
++    case 정치지읒 = 0x1150
++    case 정치쌍지읒 = 0x1151
++    case 치두치읓 = 0x1154
++    case 정치치읓 = 0x1155
+     case 채움 = 0x115F
+ }
+ 
+@@ -176,6 +189,8 @@ enum 종성: unichar {
+     case 히흫 = 0x11C2
+     // 옛 끝소리
+     case 반시옷 = 0x11EB
++    case 옛이응 = 0x11F0
++    case 여린히읗 = 0x11F9
+ }
+ 
+ /// 종성 코드를 대응하는 초성 코드로 변환
+@@ -199,6 +214,8 @@ func jongsungToChosung(_ jongsung: 종성) -> 초성? {
+     case .피읖: return .피읖
+     case .히흫: return .히읗
+     case .반시옷: return .반시옷
++    case .옛이응: return .옛이응
++    case .여린히읗: return .여린히읗
+     default: return nil  // 겹받침(ㄳ, ㄵ, ㄶ 등)은 초성으로 변환 불가
+     }
+ }
+diff --git a/macOS/Patal/Layouts/Han3ShinP2.swift b/macOS/Patal/Layouts/Han3ShinP2.swift
+index b3dc69e..0e56cb5 100644
+--- a/macOS/Patal/Layouts/Han3ShinP2.swift
++++ b/macOS/Patal/Layouts/Han3ShinP2.swift
+@@ -484,16 +484,39 @@ struct Han3ShinP2Layout: HangulAutomata {
+     var nonSyllableMapWith수정기호: [String: String] { Self._nonSyllableMapWith수정기호 }
+ 
+     /// 옛한글 조합 (pat.im/1231): 아래아 옵션이 켜져 있을 때만 적용
++    private static let _옛첫소리: [String: 초성] = [
++        "kn": .반시옷,
++        "kj": .옛이응,
++        "km": .여린히읗,
++        "kmm": .쌍히읗,
++        "ln": .치두시옷,
++        "lnn": .치두쌍시옷,
++        "lm": .정치시옷,
++        "lmm": .정치쌍시옷,
++        "lk": .치두지읒,
++        "lkk": .치두쌍지읒,
++        "kl": .정치지읒,
++        "kll": .정치쌍지읒,
++        "ok": .치두치읓,
++        "il": .정치치읓,
++    ]
++
++    private static let _옛끝소리: [String: 종성] = [
++        "qf": .반시옷,
++        "af": .옛이응,
++        "df": .여린히읗,
++    ]
++
+     func pickChosung(by char: String) -> unichar? {
+-        if has아래아 && char == "kn" {  // ㄱ + ㅅ → ㅿ
+-            return 초성.반시옷.rawValue
++        if has아래아, let old = Self._옛첫소리[char] {
++            return old.rawValue
+         }
+         return chosungMap[char]?.rawValue
+     }
+ 
+     func pickJongsung(by char: String) -> unichar? {
+-        if has아래아 && char == "qf" {  // 받침 ㅅ + ㅍ → ㅿ
+-            return 종성.반시옷.rawValue
++        if has아래아, let old = Self._옛끝소리[char] {
++            return old.rawValue
+         }
+         return jongsungMap[char]?.rawValue
+     }
+diff --git a/macOS/PatalTests/Processors/OldHangulTests.swift b/macOS/PatalTests/Processors/OldHangulTests.swift
+index 442fc6f..4c7850e 100644
+--- a/macOS/PatalTests/Processors/OldHangulTests.swift
++++ b/macOS/PatalTests/Processors/OldHangulTests.swift
+@@ -2,7 +2,7 @@ import Testing
+ 
+ @testable import Patal
+ 
+-@Suite("옛한글 반시옷", .serialized)
++@Suite("옛한글 조합", .serialized)
+ struct OldHangulTests {
+     var processor: HangulProcessor
+ 
+@@ -29,4 +29,37 @@ struct OldHangulTests {
+     func jongsung() {
+         #expect(type(["j", "f", "q", "f"]) == [0x110B, 0x1161, 0x11EB])
+     }
++
++    @Test(
++        "추가 첫소리 조합",
++        arguments: [
++            ("kn", UInt32(0x1140)),
++            ("kj", UInt32(0x114C)),
++            ("km", UInt32(0x1159)),
++            ("kmm", UInt32(0x1158)),
++            ("ln", UInt32(0x113C)),
++            ("lnn", UInt32(0x113D)),
++            ("lm", UInt32(0x113E)),
++            ("lmm", UInt32(0x113F)),
++            ("lk", UInt32(0x114E)),
++            ("lkk", UInt32(0x114F)),
++            ("kl", UInt32(0x1150)),
++            ("kll", UInt32(0x1151)),
++            ("ok", UInt32(0x1154)),
++            ("il", UInt32(0x1155)),
++        ])
++    mutating func allChosung(keys: String, code: UInt32) {
++        #expect(type(keys.map { String($0) } + ["f"]) == [code, 0x1161])
++    }
++
++    @Test(
++        "추가 끝소리 조합",
++        arguments: [
++            ("qf", UInt32(0x11EB)),
++            ("af", UInt32(0x11F0)),
++            ("df", UInt32(0x11F9)),
++        ])
++    mutating func allJongsung(keys: String, code: UInt32) {
++        #expect(type(["j", "f"] + keys.map { String($0) }) == [0x110B, 0x1161, code])
++    }
+ }
