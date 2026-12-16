@@ -113,6 +113,19 @@ enum 초성: unichar {
     case 히읗 = 0x1112
     // 옛 첫소리
     case 반시옷 = 0x1140
+    case 옛이응 = 0x114C
+    case 여린히읗 = 0x1159
+    case 쌍히읗 = 0x1158
+    case 치두시옷 = 0x113C
+    case 치두쌍시옷 = 0x113D
+    case 정치시옷 = 0x113E
+    case 정치쌍시옷 = 0x113F
+    case 치두지읒 = 0x114E
+    case 치두쌍지읒 = 0x114F
+    case 정치지읒 = 0x1150
+    case 정치쌍지읒 = 0x1151
+    case 치두치읓 = 0x1154
+    case 정치치읓 = 0x1155
     case 채움 = 0x115F
 }
 
@@ -176,6 +189,8 @@ enum 종성: unichar {
     case 히흫 = 0x11C2
     // 옛 끝소리
     case 반시옷 = 0x11EB
+    case 옛이응 = 0x11F0
+    case 여린히읗 = 0x11F9
 }
 
 /// 종성 코드를 대응하는 초성 코드로 변환
@@ -199,6 +214,8 @@ func jongsungToChosung(_ jongsung: 종성) -> 초성? {
     case .피읖: return .피읖
     case .히흫: return .히읗
     case .반시옷: return .반시옷
+    case .옛이응: return .옛이응
+    case .여린히읗: return .여린히읗
     default: return nil  // 겹받침(ㄳ, ㄵ, ㄶ 등)은 초성으로 변환 불가
     }
 }

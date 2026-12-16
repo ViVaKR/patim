@@ -484,16 +484,39 @@ struct Han3ShinP2Layout: HangulAutomata {
     var nonSyllableMapWith수정기호: [String: String] { Self._nonSyllableMapWith수정기호 }
 
     /// 옛한글 조합 (pat.im/1231): 아래아 옵션이 켜져 있을 때만 적용
+    private static let _옛첫소리: [String: 초성] = [
+        "kn": .반시옷,
+        "kj": .옛이응,
+        "km": .여린히읗,
+        "kmm": .쌍히읗,
+        "ln": .치두시옷,
+        "lnn": .치두쌍시옷,
+        "lm": .정치시옷,
+        "lmm": .정치쌍시옷,
+        "lk": .치두지읒,
+        "lkk": .치두쌍지읒,
+        "kl": .정치지읒,
+        "kll": .정치쌍지읒,
+        "ok": .치두치읓,
+        "il": .정치치읓,
+    ]
+
+    private static let _옛끝소리: [String: 종성] = [
+        "qf": .반시옷,
+        "af": .옛이응,
+        "df": .여린히읗,
+    ]
+
     func pickChosung(by char: String) -> unichar? {
-        if has아래아 && char == "kn" {  // ㄱ + ㅅ → ㅿ
-            return 초성.반시옷.rawValue
+        if has아래아, let old = Self._옛첫소리[char] {
+            return old.rawValue
         }
         return chosungMap[char]?.rawValue
     }
 
     func pickJongsung(by char: String) -> unichar? {
-        if has아래아 && char == "qf" {  // 받침 ㅅ + ㅍ → ㅿ
-            return 종성.반시옷.rawValue
+        if has아래아, let old = Self._옛끝소리[char] {
+            return old.rawValue
         }
         return jongsungMap[char]?.rawValue
     }

@@ -2,7 +2,7 @@ import Testing
 
 @testable import Patal
 
-@Suite("옛한글 반시옷", .serialized)
+@Suite("옛한글 조합", .serialized)
 struct OldHangulTests {
     var processor: HangulProcessor
 
@@ -28,5 +28,38 @@ struct OldHangulTests {
     @Test("끝소리 ㅿ")
     func jongsung() {
         #expect(type(["j", "f", "q", "f"]) == [0x110B, 0x1161, 0x11EB])
+    }
+
+    @Test(
+        "추가 첫소리 조합",
+        arguments: [
+            ("kn", UInt32(0x1140)),
+            ("kj", UInt32(0x114C)),
+            ("km", UInt32(0x1159)),
+            ("kmm", UInt32(0x1158)),
+            ("ln", UInt32(0x113C)),
+            ("lnn", UInt32(0x113D)),
+            ("lm", UInt32(0x113E)),
+            ("lmm", UInt32(0x113F)),
+            ("lk", UInt32(0x114E)),
+            ("lkk", UInt32(0x114F)),
+            ("kl", UInt32(0x1150)),
+            ("kll", UInt32(0x1151)),
+            ("ok", UInt32(0x1154)),
+            ("il", UInt32(0x1155)),
+        ])
+    mutating func allChosung(keys: String, code: UInt32) {
+        #expect(type(keys.map { String($0) } + ["f"]) == [code, 0x1161])
+    }
+
+    @Test(
+        "추가 끝소리 조합",
+        arguments: [
+            ("qf", UInt32(0x11EB)),
+            ("af", UInt32(0x11F0)),
+            ("df", UInt32(0x11F9)),
+        ])
+    mutating func allJongsung(keys: String, code: UInt32) {
+        #expect(type(["j", "f"] + keys.map { String($0) }) == [0x110B, 0x1161, code])
     }
 }
