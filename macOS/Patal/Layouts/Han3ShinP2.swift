@@ -535,7 +535,17 @@ struct Han3ShinP2Layout: HangulAutomata {
         return jungsung.rawValue
     }
 
+    /// 옛한글 방점: 아래아 옵션이 켜져 있으면 기호보다 우선한다
+    private static let _방점: [String: String] = [
+        "Y": "\u{302F}",  // 〯 두 점 (상성)
+        "U": "\u{302E}",  // 〮 한 점 (거성)
+    ]
+
     func pickNonSyllable(by char: String) -> String? {
+        if has아래아, let mark = Self._방점[char] {
+            return mark
+        }
+
         if has수정기호 {
             if let nonSyllable = nonSyllableMapWith수정기호[char] {
                 return nonSyllable

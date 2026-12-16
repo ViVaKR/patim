@@ -62,4 +62,11 @@ struct OldHangulTests {
     mutating func allJongsung(keys: String, code: UInt32) {
         #expect(type(["j", "f"] + keys.map { String($0) }) == [0x110B, 0x1161, code])
     }
+
+    @Test("방점은 음절 뒤에 붙는다", arguments: [("Y", "\u{302F}"), ("U", "\u{302E}")])
+    func toneMark(key: String, mark: String) {
+        _ = type(["j", "f"])
+        processor.rawChar = key
+        #expect(processor.flushCommit() == ["아", mark])
+    }
 }
