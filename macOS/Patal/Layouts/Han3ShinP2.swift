@@ -485,6 +485,8 @@ struct Han3ShinP2Layout: HangulAutomata {
 
     /// 옛한글 조합 (pat.im/1231): 아래아 옵션이 켜져 있을 때만 적용
     private static let _옛첫소리: [String: 초성] = [
+        ";j": .순경음비읍,
+        "pj": .순경음피읖,
         "kn": .반시옷,
         "kj": .옛이응,
         "km": .여린히읗,

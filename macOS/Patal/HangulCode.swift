@@ -112,6 +112,7 @@ enum 초성: unichar {
     case 피읖 = 0x1111
     case 히읗 = 0x1112
     // 옛 첫소리
+    case 순경음비읍 = 0x112B
     case 반시옷 = 0x1140
     case 옛이응 = 0x114C
     case 여린히읗 = 0x1159
@@ -126,6 +127,7 @@ enum 초성: unichar {
     case 정치쌍지읒 = 0x1151
     case 치두치읓 = 0x1154
     case 정치치읓 = 0x1155
+    case 순경음피읖 = 0x1157
     case 채움 = 0x115F
 }
 

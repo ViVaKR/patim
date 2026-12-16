@@ -33,6 +33,8 @@ struct OldHangulTests {
     @Test(
         "추가 첫소리 조합",
         arguments: [
+            (";j", UInt32(0x112B)),
+            ("pj", UInt32(0x1157)),
             ("kn", UInt32(0x1140)),
             ("kj", UInt32(0x114C)),
             ("km", UInt32(0x1159)),
