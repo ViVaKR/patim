@@ -107,6 +107,7 @@ final class KeymapPanel {
         panel.contentView = view
         panel.contentAspectRatio = size
         panel.title = "신세벌식 P2 자판표"
+        panel.backgroundColor = NSColor(red: 0.12, green: 0.09, blue: 0.15, alpha: 1)
         panel.level = .floating
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
