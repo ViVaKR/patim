@@ -483,6 +483,21 @@ struct Han3ShinP2Layout: HangulAutomata {
     ]
     var nonSyllableMapWith수정기호: [String: String] { Self._nonSyllableMapWith수정기호 }
 
+    /// 옛한글 조합 (pat.im/1231): 아래아 옵션이 켜져 있을 때만 적용
+    func pickChosung(by char: String) -> unichar? {
+        if has아래아 && char == "kn" {  // ㄱ + ㅅ → ㅿ
+            return 초성.반시옷.rawValue
+        }
+        return chosungMap[char]?.rawValue
+    }
+
+    func pickJongsung(by char: String) -> unichar? {
+        if has아래아 && char == "qf" {  // 받침 ㅅ + ㅍ → ㅿ
+            return 종성.반시옷.rawValue
+        }
+        return jongsungMap[char]?.rawValue
+    }
+
     func pickJungsung(by char: String) -> unichar? {
         if has아래아 {
             if let jungsung = jungsungMapWith아래아[char] {
