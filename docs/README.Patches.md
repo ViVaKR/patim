@@ -1,5 +1,166 @@
 # 패치노트
 
+## clone
+
+```bash
+git clone https://github.com/ViVaKR/patim.git
+cd patim
+git remote add upstream https://github.com/soomtong/patim.git
+git switch -c feature/old-hangul
+make test
+```
+
+---
+
+## Change Version, text & install
+
+```bash
+
+# 프로젝트 루트
+sed -i '' 's/MACOSX_DEPLOYMENT_TARGET = 11\.5;/MACOSX_DEPLOYMENT_TARGET = 12.0;/g' macOS/Patal.xcodeproj/project.pbxproj
+git diff --stat
+make test
+
+# commit
+git commit -am "Raise minimum macOS deployment target to 12.0"
+
+git push -u origin feature/old-hangul
+
+open macOS/Patal.xcodeproj
+# ⌘U: 테스트 (make test와 같은 일)
+# ⌘B: 빌드
+# ⇧⌘O: 파일이나 이름으로 바로 찾기
+# ⇧⌘F: 전체 검색 (아래아를 찾아보면 흐름이 보이네)
+
+# 맥 터미널 설치 
+ls "/Library/Input Methods/" ~/"Library/Input Methods/"
+make remove-root   # 원본이 /Library 쪽에 있을 때만 (암호 필요)
+sudo pkgutil --forget com.soomtong.inputmethod.Patal
+make kill
+make install-debug # 한번 설치 후엔 .. 만 반복
+
+# 시스템 설정의 키보드 → 입력 소스에서 팥알 자판을 추가하게. 목록에 안 보이면 로그아웃했다가 다시 들어옮 
+
+```
+
+**HangulCode.swift** : 자모목록. 옛 낱자
+**Layouts/Han3ShinP2.swift** : 어느 글쇠가 어느 자모인지 
+**StateMachine/CompositionStateMachine.swift**: 글자가 조합되는 심장부일세.
+**PatalTests/Processors/Hangul3ShinP2Tests.swift**: 입력과 결과의 예시
+
+---
+
+## patch 1.
+
+```bash
+git apply keymap.patch
+make test
+make install-debug
+
+```
+
+## patch 2. OptionMenu.swift
+
+```bash
+
+# panel.title = ... 줄 아래
+panel.backgroundColor = NSColor(red: 0.12, green: 0.09, blue: 0.15, alpha: 1)
+
+```
+
+
+## patch 3. 
+
+옛 낱자로 **`ㅿ`** 를 `old-hangul-bansios.patch`에 담음. 메뉴의 **아래아가 켜져 있을 때만** 동작
+
+| 낱자 | 누르는 글쇠 |
+|---|---|
+| 첫소리 `ㅿ` | `K` `N` (ㄱ+ㅅ) |
+| 끝소리 `ㅿ` | `Q` `F` (받침 ㅅ+ㅍ) |
+
+자판표 작업을 커밋한 뒤에 적용
+
+```bash
+git apply old-hangul-bansios.patch
+make test
+make install-debug
+# 아래아를 켜고 `K` `N` `F`를 치면 `ᅀᅡ`가 나와야 함.
+```
+
+
+## patch 4. 
+
+```bash
+git apply old-hangul-all.patch
+make test
+make install-debug
+```
+
+**아래아를 켜고** 이렇게 치면됨.
+
+| 첫소리 | 글쇠 |
+|---|---|
+| ㅿ, ㆁ, ㆆ, ㆅ | `KN`, `KJ`, `KM`, `KMM` |
+| ᄼ, ᄽ | `LN`, `LNN` |
+| ᄾ, ᄿ | `LM`, `LMM` |
+| ᅎ, ᅏ, ᅔ | `LK`, `LKK`, `OK` |
+| ᅐ, ᅑ, ᅕ | `KL`, `KLL`, `IL` |
+
+| 끝소리 | 글쇠 |
+|---|---|
+| ㅿ, ㆁ, ㆆ | `QF`, `AF`, `DF` |
+
+- 방점(`Shift+Y`, `Shift+U`), 
+
+## patch 5. 방점 
+
+| 누르는 글쇠 (아래아 켬) | 방점 |
+|---|---|
+| `Shift+U` | 한 점 `〮` (거성) |
+| `Shift+Y` | 두 점 `〯` (상성) |
+
+```bash
+git apply old-hangul-bangjeom.patch
+make test
+make install-debug
+```
+
+**글자를 먼저 치고 방점침.
+** 유니코드에서는 방점이 음절 뒤에 저장되고, 화면에서 글자 왼쪽에 붙여 그리는 일은 글꼴이 맡음. 
+** 앱이나 글꼴에 따라 떨어져 보일 수 있음 : `Noto Sans KR` 추천
+
+아래아를 켠 동안에는 `Shift+Y`, `Shift+U`의 `✕`, `○` 대신 방점이 나오고, 끄면 원래대로. 
+
+
+## 옛 발음 
+
+```bash
+    
+# zsh shell : bash 는 소스 수정 필요.
+
+chmod +x ./yethangul.sh
+./yethangul.sh
+
+# 소리가 이상하면? - 목록확인 후 수정.
+say -v '?' | grep -E 'en_US|es_ES|zh_CN'
+
+# 이 부분..
+pick() {
+    local list name
+    list=$(say -v '?' | sed -nE "s/^(.*[^ ]) +$1 +#.*/\1/p")
+    shift
+    for name in "$@"; do
+        # 고품질판이 있으면 먼저
+        echo "$list" | grep -m1 -E "^$name .*(Premium|Enhanced|프리미엄|고품질|향상)" && return
+        # 없으면 기본판: 이름 뒤에 (언어) 꼬리표가 있어도 허용
+        echo "$list" | grep -m1 -E "^$name( \(.*\))?$" && return
+    done
+}
+
+```
+---
+
+## patch 6. 
 
 | 낱자 | 코드 | 글쇠 (제안) |
 |---|---|---|
@@ -10,8 +171,33 @@
 
 cd ..
 git switch feature/old-hangul
-git apply ~/Downloads/old-hangul-sungyeong.patch
+git apply old-hangul-sungyeong.patch
 make test
 ```
 
 ` [pat.im/1231](https://pat.im/1231)의 규칙과 대조. 
+
+**더 들어 볼 옛 낱자** (음가는 학설에 따라 다릅니다)
+
+| 낱자 | 추정·응용 음가 | 예 |
+|---|---|---|
+| ㆍ (아래아) | [ʌ] 부근 | 제주어 "ᄆᆞᆯ"(말) |
+| ㅱ | [w]·[ɱ] 계열 | 한자음 표기 |
+| ㅹ | 유성 순경음 | 중국어 음 표기 |
+| ᄛ | 가벼운 ㄹ [ɾ] | 해례에 만드는 법이 나옴 |
+| 방점 | 높낮이 (거성 1점, 상성 2점) | 중세 국어 성조 |
+
+** 한글의 세계 공용어화에 걸리는 산**
+
+- **부시먼(코이산) 말의 흡착음** `ʘ ǀ ǃ ǂ ǁ`는 대응할 옛 낱자가 없어 새로 만들어야 함, 
+- **타아(Taa)** 어는 자음이 100개가 넘는 것으로 알려져 있습니다.
+- 목젖·인두 소리, 방출음, 성조, 수많은 모음도 체계를 새로 짜야 함.
+- 이미 **국제음성기호(IPA)** 가 이 일을 하고 있어서, "IPA보다 무엇이 나은가"에 답해야 함. 
+- 조음 위치와 방법이 글자 모양에 드러나는 점이 승부처가 됨.
+- **세종대왕의 뜻** 의 서문을 보면 우선 우리말을 쓰는 백성을 향한 것
+- 다만 정인지 서문은 바람 소리와 학 울음까지 적을 수 있다고 자랑했고, 한자음 표기에도 쓰였으니 세계 표준 씨앗은 분명히 있음
+- **2027년 유엔총회**는... 총회는 개인이 열 수 없고 회원국을 통해 의제를 올려야 함. 
+- 크하하. 개발 언어 전체를 한글로 바꾸는 표준도 유엔 소관이 아니고, 현실성이 낮음. 
+- 대신 Hun 어셈블러의 한글 니모닉처럼 **"이렇게도 된다"를 돌아가는 물건으로 보여 주는 것**이 가장 설득력.
+- 목표로는 **IPA ↔ 확장 한글 대응표와 변환기 시제품**을
+- 자음표부터 채우면 어디가 비는지 한눈에 보임. 유엔은 그다음에. ^_________^
