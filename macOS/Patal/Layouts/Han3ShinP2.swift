@@ -487,6 +487,21 @@ struct Han3ShinP2Layout: HangulAutomata {
     private static let _옛첫소리: [String: 초성] = [
         ";j": .순경음비읍,
         "pj": .순경음피읖,
+        "hh": .쌍니은,
+        "yj": .순경음리을,
+        "ij": .순경음미음,
+        ";k": .비읍기역,
+        ";u": .비읍디귿,
+        ";n": .비읍시옷,
+        ";nk": .비읍시옷기역,
+        ";nu": .비읍시옷디귿,
+        ";l": .비읍지읒,
+        ";'": .비읍티긑,
+        ";;j": .순경음쌍비읍,
+        "nk": .시옷기역,
+        "nu": .시옷디귿,
+        "n;": .시옷비읍,
+        "jj": .쌍이응,
         "kn": .반시옷,
         "kj": .옛이응,
         "km": .여린히읗,
@@ -504,6 +519,10 @@ struct Han3ShinP2Layout: HangulAutomata {
     ]
 
     private static let _옛끝소리: [String: 종성] = [
+        "za": .순경음미음,
+        "ea": .순경음비읍,
+        "fa": .순경음피읖,
+        "wdf": .리을여린히읗,
         "qf": .반시옷,
         "af": .옛이응,
         "df": .여린히읗,

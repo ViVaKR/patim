@@ -128,6 +128,21 @@ enum 초성: unichar {
     case 치두치읓 = 0x1154
     case 정치치읓 = 0x1155
     case 순경음피읖 = 0x1157
+    case 쌍니은 = 0x1114
+    case 순경음리을 = 0x111B
+    case 순경음미음 = 0x111D
+    case 비읍기역 = 0x111E
+    case 비읍디귿 = 0x1120
+    case 비읍시옷 = 0x1121
+    case 비읍시옷기역 = 0x1122
+    case 비읍시옷디귿 = 0x1123
+    case 비읍지읒 = 0x1127
+    case 비읍티긑 = 0x1129
+    case 순경음쌍비읍 = 0x112C
+    case 시옷기역 = 0x112D
+    case 시옷디귿 = 0x112F
+    case 시옷비읍 = 0x1132
+    case 쌍이응 = 0x1147
     case 채움 = 0x115F
 }
 
@@ -193,6 +208,10 @@ enum 종성: unichar {
     case 반시옷 = 0x11EB
     case 옛이응 = 0x11F0
     case 여린히읗 = 0x11F9
+    case 순경음미음 = 0x11E2
+    case 순경음비읍 = 0x11E6
+    case 순경음피읖 = 0x11F4
+    case 리을여린히읗 = 0x11D9
 }
 
 /// 종성 코드를 대응하는 초성 코드로 변환
