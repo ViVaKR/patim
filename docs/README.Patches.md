@@ -204,3 +204,5 @@ make test
 ---
 
 ## [신 세벌식 타이핑 훈련장](https://writer.or.kr/taja)
+
+## [훈련장 Repo](https://github.com/ViVaKR/writer.or.kr.git)
