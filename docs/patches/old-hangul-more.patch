@@ -1,0 +1,111 @@
+diff --git a/macOS/Patal/HangulCode.swift b/macOS/Patal/HangulCode.swift
+index dd32e35..a2c2879 100644
+--- a/macOS/Patal/HangulCode.swift
++++ b/macOS/Patal/HangulCode.swift
+@@ -128,6 +128,21 @@ enum 초성: unichar {
+     case 치두치읓 = 0x1154
+     case 정치치읓 = 0x1155
+     case 순경음피읖 = 0x1157
++    case 쌍니은 = 0x1114
++    case 순경음리을 = 0x111B
++    case 순경음미음 = 0x111D
++    case 비읍기역 = 0x111E
++    case 비읍디귿 = 0x1120
++    case 비읍시옷 = 0x1121
++    case 비읍시옷기역 = 0x1122
++    case 비읍시옷디귿 = 0x1123
++    case 비읍지읒 = 0x1127
++    case 비읍티긑 = 0x1129
++    case 순경음쌍비읍 = 0x112C
++    case 시옷기역 = 0x112D
++    case 시옷디귿 = 0x112F
++    case 시옷비읍 = 0x1132
++    case 쌍이응 = 0x1147
+     case 채움 = 0x115F
+ }
+ 
+@@ -193,6 +208,10 @@ enum 종성: unichar {
+     case 반시옷 = 0x11EB
+     case 옛이응 = 0x11F0
+     case 여린히읗 = 0x11F9
++    case 순경음미음 = 0x11E2
++    case 순경음비읍 = 0x11E6
++    case 순경음피읖 = 0x11F4
++    case 리을여린히읗 = 0x11D9
+ }
+ 
+ /// 종성 코드를 대응하는 초성 코드로 변환
+diff --git a/macOS/Patal/Layouts/Han3ShinP2.swift b/macOS/Patal/Layouts/Han3ShinP2.swift
+index 887c228..39f3eff 100644
+--- a/macOS/Patal/Layouts/Han3ShinP2.swift
++++ b/macOS/Patal/Layouts/Han3ShinP2.swift
+@@ -487,6 +487,21 @@ struct Han3ShinP2Layout: HangulAutomata {
+     private static let _옛첫소리: [String: 초성] = [
+         ";j": .순경음비읍,
+         "pj": .순경음피읖,
++        "hh": .쌍니은,
++        "yj": .순경음리을,
++        "ij": .순경음미음,
++        ";k": .비읍기역,
++        ";u": .비읍디귿,
++        ";n": .비읍시옷,
++        ";nk": .비읍시옷기역,
++        ";nu": .비읍시옷디귿,
++        ";l": .비읍지읒,
++        ";'": .비읍티긑,
++        ";;j": .순경음쌍비읍,
++        "nk": .시옷기역,
++        "nu": .시옷디귿,
++        "n;": .시옷비읍,
++        "jj": .쌍이응,
+         "kn": .반시옷,
+         "kj": .옛이응,
+         "km": .여린히읗,
+@@ -504,6 +519,10 @@ struct Han3ShinP2Layout: HangulAutomata {
+     ]
+ 
+     private static let _옛끝소리: [String: 종성] = [
++        "za": .순경음미음,
++        "ea": .순경음비읍,
++        "fa": .순경음피읖,
++        "wdf": .리을여린히읗,
+         "qf": .반시옷,
+         "af": .옛이응,
+         "df": .여린히읗,
+diff --git a/macOS/PatalTests/Processors/OldHangulTests.swift b/macOS/PatalTests/Processors/OldHangulTests.swift
+index 518fb6a..b4fc717 100644
+--- a/macOS/PatalTests/Processors/OldHangulTests.swift
++++ b/macOS/PatalTests/Processors/OldHangulTests.swift
+@@ -35,6 +35,21 @@ struct OldHangulTests {
+         arguments: [
+             (";j", UInt32(0x112B)),
+             ("pj", UInt32(0x1157)),
++            ("hh", UInt32(0x1114)),
++            ("yj", UInt32(0x111B)),
++            ("ij", UInt32(0x111D)),
++            (";k", UInt32(0x111E)),
++            (";u", UInt32(0x1120)),
++            (";n", UInt32(0x1121)),
++            (";nk", UInt32(0x1122)),
++            (";nu", UInt32(0x1123)),
++            (";l", UInt32(0x1127)),
++            (";'", UInt32(0x1129)),
++            (";;j", UInt32(0x112C)),
++            ("nk", UInt32(0x112D)),
++            ("nu", UInt32(0x112F)),
++            ("n;", UInt32(0x1132)),
++            ("jj", UInt32(0x1147)),
+             ("kn", UInt32(0x1140)),
+             ("kj", UInt32(0x114C)),
+             ("km", UInt32(0x1159)),
+@@ -57,6 +72,10 @@ struct OldHangulTests {
+     @Test(
+         "추가 끝소리 조합",
+         arguments: [
++            ("za", UInt32(0x11E2)),
++            ("ea", UInt32(0x11E6)),
++            ("fa", UInt32(0x11F4)),
++            ("wdf", UInt32(0x11D9)),
+             ("qf", UInt32(0x11EB)),
+             ("af", UInt32(0x11F0)),
+             ("df", UInt32(0x11F9)),
