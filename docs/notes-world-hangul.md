@@ -1,4 +1,3 @@
-```markdown
 # World Hangul Extension Notes (Experimental Draft)
 
 - **Target branch:** `feature/old-hangul` (fork of `soomtong/patim`)
@@ -319,7 +318,6 @@ struct ExtendedStateMachineRoutingTests {
     }
 }
 
-```
 
 ## 7. `InputController` Integration Notes
 
