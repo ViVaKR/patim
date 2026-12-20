@@ -15,7 +15,7 @@ enum LayoutName: String {
     case HAN3_SHIN_PCS = "InputmethodHan3ShinPCS"
 }
 
-/// 자판 생성 핵심 코드
+/// 자판 생성 핵심 코드 s
 func createLayoutInstance(name: LayoutName) -> HangulAutomata {
     switch name {
     case .HAN3_P3:
