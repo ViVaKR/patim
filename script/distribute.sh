@@ -3,9 +3,9 @@ set -e
 
 # "Apple Development: soomtong@gmail.com (4XWP9KHTYS)"
 
-TITLE="팥알 입력기"
+TITLE="가판 입력기"
 VERSION=$(grep -m1 'MARKETING_VERSION' ../macOS/Patal.xcodeproj/project.pbxproj | sed 's/.*= \(.*\);/\1/')
-APPID="com.soomtong.inputmethod.Patal"
+APPID="kr.writer.inputmethod.Gapan"
 BUILD="PatalInputMethod"
 PKG="$BUILD.pkg"
 DIST="../dist"

@@ -31,10 +31,10 @@
 				<key>TISIconLabels</key>
 				<dict>
 					<key>Primary</key>
-					<string>팥</string>
+					<string>가</string>
 				</dict>
 				<key>TISInputSourceID</key>
-				<string>com.soomtong.inputmethod.3-p3</string>
+				<string>kr.writer.inputmethod.Gapan.3-p3</string>
 				<key>TISIntendedLanguage</key>
 				<string>ko</string>
 				<key>tsInputModeAlternateMenuIconFileKey</key>
@@ -59,10 +59,10 @@
 				<key>TISIconLabels</key>
 				<dict>
 					<key>Primary</key>
-					<string>팥</string>
+					<string>가</string>
 				</dict>
 				<key>TISInputSourceID</key>
-				<string>com.soomtong.inputmethod.shin3-p2</string>
+				<string>kr.writer.inputmethod.Gapan.shin3-p2</string>
 				<key>TISIntendedLanguage</key>
 				<string>ko</string>
 				<key>tsInputModeAlternateMenuIconFileKey</key>
@@ -90,7 +90,7 @@
 					<string>숨</string>
 				</dict>
 				<key>TISInputSourceID</key>
-				<string>com.soomtong.inputmethod.shin3-pcs</string>
+				<string>kr.writer.inputmethod.Gapan.shin3-pcs</string>
 				<key>TISIntendedLanguage</key>
 				<string>ko</string>
 				<key>tsInputModeAlternateMenuIconFileKey</key>

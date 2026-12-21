@@ -58,12 +58,12 @@ class OptionMenu {
         let versionItem = NSMenuItem()
         if let version = getMarketingVersion() {
             if let commitHash = getCurrentProjectVersion() {
-                versionItem.title = "팥알입력기 v\(version) (\(commitHash))"
+                versionItem.title = "가판 v\(version) (\(commitHash))"
             } else {
-                versionItem.title = "팥알입력기 v\(version)"
+                versionItem.title = "가판 v\(version)"
             }
         } else {
-            versionItem.title = "팥알입력기"
+            versionItem.title = "가판"
         }
         versionItem.isEnabled = false  // 클릭 불가, 표시만
         menu.addItem(versionItem)

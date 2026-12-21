@@ -4,7 +4,7 @@ set -e
 # "Apple Development: soomtong@gmail.com (4XWP9KHTYS)"
 
 # APP="/Users/$USER/Library/Input Methods/Patal.app"
-APP="/Library/Input Methods/Patal.app"
+APP="/Library/Input Methods/Gapan.app"
 PKG="PatalInputMethod.pkg"
 
 BUILD_DIR=$(xcodebuild -project ../macOS/Patal.xcodeproj -scheme Patal -configuration Release -showBuildSettings 2>/dev/null | awk '/CONFIGURATION_BUILD_DIR =/{print $NF}')
@@ -23,7 +23,7 @@ mkdir -p ../dist
 # 패키지 빌드 만 진행; 배포용 빌드는 distribute.sh 에서 진행
 pkgbuild \
   --root "$BUILD_DIR/Patal.app" \
-  --identifier "com.soomtong.inputmethod.Patal" \
+  --identifier "kr.writer.inputmethod.Gapan" \
   --install-location "$APP" ../dist/"$PKG"
 # --version "1.0.0" \
 popd

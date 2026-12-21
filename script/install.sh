@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-APP="/Users/$USER/Library/Input Methods/Patal.app"
+APP="/Users/$USER/Library/Input Methods/Gapan.app"
 BUILD_DIR=$(xcodebuild -project ../macOS/Patal.xcodeproj -scheme Patal -configuration Release -showBuildSettings 2>/dev/null | awk '/CONFIGURATION_BUILD_DIR =/{print $NF}')
 
 echo "Installing Patal to $APP"

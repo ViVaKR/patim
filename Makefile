@@ -5,8 +5,8 @@ SCRIPT_DIR = ./script
 SRC_DIR = ./macOS
 DIST_DIR = ./dist
 PKG = PatalInputMethod.pkg
-APP_ROOT = /Library/Input\ Methods/Patal.app
-APP_USER = /Users/$(USER)/Library/Input\ Methods/Patal.app
+APP_ROOT = /Library/Input\ Methods/Gapan.app
+APP_USER = /Users/$(USER)/Library/Input\ Methods/Gapan.app
 SCHEME = Patal
 
 # Default target
@@ -115,7 +115,7 @@ remove-user:
 
 unquarantine:
 	@echo "Removing quarantine attribute..."
-	@sudo xattr -rd com.apple.quarantine /Library/Input\ Methods/Patal.app
+	@sudo xattr -rd com.apple.quarantine /Library/Input\ Methods/Gapan.app
 	@echo "Quarantine attribute removed."
 
 list:

@@ -72,11 +72,11 @@ func selectLatinInputSource() -> Bool {
 
 func getInputLayoutID(id: String) -> LayoutName {
     switch id {
-    case "com.soomtong.inputmethod.3-p3":
+    case "kr.writer.inputmethod.Gapan.3-p3":
         return LayoutName.HAN3_P3
-    case "com.soomtong.inputmethod.shin3-p2":
+    case "kr.writer.inputmethod.Gapan.shin3-p2":
         return LayoutName.HAN3_SHIN_P2
-    case "com.soomtong.inputmethod.shin3-pcs":
+    case "kr.writer.inputmethod.Gapan.shin3-pcs":
         return LayoutName.HAN3_SHIN_PCS
 
     default:
