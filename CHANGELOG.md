@@ -39,7 +39,7 @@
 
 - 옛한글 낱자·글쇠 안내 `docs/old-hangul.md`
 - 작업 기록 `docs/README.Patches.md`, 패치 파일 `docs/patches/`
-- Karabiner 설정(Magnet 단축키를 macOS 타일링으로): `docs/patches/archive/magnet-to-macos.json`
+- Karabiner 설정(Magnet 단축키를 macOS 타일링으로): `docs/patches/archive/karabiner-magnet-to-macos.json`
 
 ### 실험 (앱에 들어 있지 않음)
 
