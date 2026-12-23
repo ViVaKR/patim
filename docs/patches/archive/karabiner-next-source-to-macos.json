@@ -1,0 +1,35 @@
+{
+  "description": "입력 소스 전환 (Shift+Space: 이전 소스 / Cmd+Space: 다음 소스 순환)",
+  "description_notes": [
+    "- spolight 에 이미 할당된 단축키 (command + space ) 변경 또는 해제필요함",
+    "- command + space : 등록된 자판 모두를 순회하는 단축키"
+  ],
+  "manipulators": [
+    {
+      "from": {
+        "key_code": "spacebar",
+        "modifiers": { "mandatory": [ "shift" ] }
+      },
+      "to": [
+        {
+          "key_code": "spacebar",
+          "modifiers": [ "left_control" ]
+        }
+      ],
+      "type": "basic"
+    },
+    {
+      "from": {
+        "key_code": "spacebar",
+        "modifiers": { "mandatory": [ "command" ] }
+      },
+      "to": [
+        {
+          "key_code": "spacebar",
+          "modifiers": [ "left_control", "left_option" ]
+        }
+      ],
+      "type": "basic"
+    }
+  ]
+}

@@ -258,6 +258,37 @@ make install-debug
 
 한 음절로 모이고, 백스페이스가 자연스럽게 지워지면 성공.
 
+
+## patch 9. 가판 네이밍
+
+| | 예전 | 새 이름표 |
+|---|---|---|
+| 번들 ID | `kr.or.writer.Gapan` | `kr.writer.inputmethod.Gapan` |
+| 입력 소스 ID | `…Gapan.shin3-p2` | `kr.writer.inputmethod.Gapan.shin3-p2` |
+
+**순서**
+
+```powershell
+
+bash ~/Downloads/fix-gapan-id.sh
+make test
+make kill
+
+la "$HOME/Library/Input Methods"
+rm -rf "$HOME/Library/Input Methods/Patal.app"
+make install-debug
+```
+
+- 그다음 **시스템 설정 → 키보드 → 입력 소스 → 편집 → `+` → 한국어**에서 `가판 신세벌식P2`가 보이는지 확인
+- 안 보이면 로그아웃했다가 다시 들어오기. 재부팅까지는 필요 없음.
+
+- 그래도 안보이면?
+
+```powershell
+plutil -p "$HOME/Library/Input Methods/Gapan.app/Contents/Info.plist" | head -30
+log show --last 5m --predicate 'process == "Patal"' | tail -20
+```
+
 ---
 
 ## [신 세벌식 타이핑 훈련장](https://writer.or.kr/taja)

@@ -62,7 +62,7 @@
 
 숫자키가 없거나 우측 일부 키가 없는 특정 키보드를 고려하여 구성되었습니다.
 
-![PCS](./misc/SCR-20241225-sffa.png)
+![PCS](../misc/SCR-20241225-sffa.png)
 
 <details>
 <summary>아스키 아트</summary>
