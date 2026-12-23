@@ -317,13 +317,29 @@ struct ExtendedStateMachineRoutingTests {
         #expect(machine.handleExtendedBackspace(buffer: &buffer) == .fallbackToStandard)
     }
 }
-
+```
 
 ## 7. `InputController` Integration Notes
 
 * On `.commitAndStart(committed, preedit)`, emit `committed` via `insertText` first, then call `setMarkedText` only if `preedit` is non-empty.
 * On `.cleared`, clear marked text explicitly to avoid leftover preedit fragments.
 
-```[cite: 9, 10, 11, 13, 14]
+## 8. 구상: 세계의 소리와 IPA
 
-```
+### 걸리는 산
+
+- 코이산 말의 흡착음 `ʘ ǀ ǃ ǂ ǁ`는 대응할 옛 낱자가 없어 새로 만들어야 한다.
+- 타아(Taa)어는 자음이 100개가 넘는 것으로 알려져 있다.
+- 목젖·인두 소리, 방출음, 성조, 수많은 모음도 체계를 새로 짜야 한다.
+- 국제음성기호(IPA)가 이미 이 일을 하고 있으므로 "IPA보다 무엇이 나은가"에 답해야 한다. 조음 위치와 방법이 글자 모양에 드러나는 점이 승부처다.
+
+### 뜻과 현실
+
+- 훈민정음의 뜻은 우선 우리말을 쓰는 백성을 향했다. 다만 정인지 서문은 바람 소리와 학 울음까지 적을 수 있다고 했고 한자음 표기에도 쓰였으니, 세계 표준의 씨앗은 있다.
+- 2027년 유엔총회 구상: 총회는 개인이 열 수 없고 회원국을 통해 의제를 올려야 한다.
+- 개발 언어 전체를 한글로 바꾸는 표준은 유엔 소관이 아니며 현실성이 낮다.
+- Hun 어셈블러의 한글 니모닉처럼 "이렇게도 된다"를 돌아가는 물건으로 보여 주는 것이 가장 설득력 있다.
+
+### 다음 목표
+
+IPA ↔ 확장 한글 대응표와 변환기 시제품을 만든다. 자음표부터 채우면 빈 곳이 한눈에 보인다.

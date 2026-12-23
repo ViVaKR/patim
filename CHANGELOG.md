@@ -3,6 +3,15 @@
 가판(Gapan)의 눈에 띄는 변화를 적습니다.
 [soomtong/patim](https://github.com/soomtong/patim) 1.6.3(`bcc8566`)에서 갈라져 나왔습니다.
 
+## [Unreleased]
+
+### 문서
+
+- 설치 문제 해결법과 방점 글꼴 안내를 `README.md`에 옮김
+- 옛 낱자의 음가와 `yethangul.sh` 사용법을 `docs/old-hangul.md`에 옮김
+- 세계의 소리·IPA 구상을 `docs/notes-world-hangul.md`에 옮기고 깨진 코드 블록을 고침
+- `docs/README.Patches.md`를 `docs/patches/archive/`로 옮김
+
 ## [0.1.0] - 2026-12-21
 
 "가판"이라는 이름으로 내는 첫 판입니다.
@@ -38,7 +47,7 @@
 ### 문서
 
 - 옛한글 낱자·글쇠 안내 `docs/old-hangul.md`
-- 작업 기록 `docs/README.Patches.md`, 패치 파일 `docs/patches/`
+- 작업 기록 `docs/patches/archive/README.Patches.md`, 패치 파일 `docs/patches/`
 - Karabiner 설정(Magnet 단축키를 macOS 타일링으로): `docs/patches/archive/karabiner-magnet-to-macos.json`
 
 ### 실험 (앱에 들어 있지 않음)

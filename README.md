@@ -39,6 +39,18 @@ make install-debug     # ~/Library/Input Methods/Gapan.app
 
 **시스템 설정 → 키보드 → 입력 소스 → 편집 → `+` → 한국어**에서 `가판 신세벌식P2`를 더합니다. 목록에 없으면 로그아웃했다가 다시 들어오세요.
 
+<details>
+<summary><b>입력 소스 목록에 가판이 안 보일 때</b></summary>
+
+먼저 로그아웃했다가 다시 들어옵니다. 그래도 안 보이면 설치 정보와 로그를 확인합니다.
+
+```bash
+plutil -p "$HOME/Library/Input Methods/Gapan.app/Contents/Info.plist" | head -30
+log show --last 5m --predicate 'process == "Patal"' | tail -20
+```
+
+</details>
+
 ## ⌨️ 자판표
 
 ![신세벌식 P2 자판표](macOS/Patal/Layouts/keymap-shin-p2.png)
@@ -57,6 +69,8 @@ make install-debug     # ~/Library/Input Methods/Gapan.app
 | `kn` `f` | ᅀᅡ |
 
 방점은 음절을 먼저 친 뒤에 찍습니다. `Shift+U`는 한 점(거성), `Shift+Y`는 두 점(상성)입니다.
+
+방점은 글꼴이 글자 왼쪽에 붙여 그립니다. 앱이나 글꼴에 따라 떨어져 보이면 `Noto Sans KR`을 써 보세요.
 
 <details>
 <summary><b>첫소리 31개 글쇠표</b></summary>
