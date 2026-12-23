@@ -80,6 +80,34 @@
 				<key>tsInputModeScriptKey</key>
 				<string>smKorean</string>
 			</dict>
+			<key>InputmethodHan3Cheonjiin</key>
+			<dict>
+				<key>TISIconIsTemplate</key>
+				<true/>
+				<key>TISIconLabels</key>
+				<dict>
+					<key>Primary</key>
+					<string>천</string>
+				</dict>
+				<key>TISInputSourceID</key>
+				<string>kr.writer.inputmethod.Gapan.cheonjiin</string>
+				<key>TISIntendedLanguage</key>
+				<string>ko</string>
+				<key>tsInputModeAlternateMenuIconFileKey</key>
+				<string>han3-shin-p2.png</string>
+				<key>tsInputModeDefaultStateKey</key>
+				<false/>
+				<key>tsInputModeIsVisibleKey</key>
+				<true/>
+				<key>tsInputModeMenuIconFileKey</key>
+				<string>han3-shin-p2.png</string>
+				<key>tsInputModePaletteIconFileKey</key>
+				<string>han3-shin-p2.png</string>
+				<key>tsInputModePrimaryInScriptKey</key>
+				<true/>
+				<key>tsInputModeScriptKey</key>
+				<string>smKorean</string>
+			</dict>
 			<key>InputmethodHan3ShinPCS</key>
 			<dict>
 				<key>TISIconIsTemplate</key>
@@ -114,6 +142,7 @@
 			<string>InputmethodHan3P3</string>
 			<string>InputmethodHan3ShinP2</string>
 			<string>InputmethodHan3ShinPCS</string>
+			<string>InputmethodHan3Cheonjiin</string>
 		</array>
 	</dict>
 	<key>NSPrincipalClass</key>
