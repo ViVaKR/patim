@@ -80,6 +80,8 @@ func getInputLayoutID(id: String) -> LayoutName {
         return LayoutName.HAN3_SHIN_PCS
     case "kr.writer.inputmethod.Gapan.gugung":
         return LayoutName.HAN3_GUGUNG
+    case "kr.writer.inputmethod.Gapan.yeomin":
+        return LayoutName.HAN3_YEOMIN
 
     default:
         return LayoutName.HAN3_SHIN_PCS

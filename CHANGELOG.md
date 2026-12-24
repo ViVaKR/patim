@@ -7,6 +7,7 @@
 
 ### 추가
 
+- 실험 자판 `가판 여민`(Gapan Yeomin): P2의 받침 네 자리 변경. 안내 `docs/yeomin.md`
 - 실험 자판 `가판 구궁`(Gapan Gugung): 양손 3×3 자음 배열. 안내 `docs/gugung.md`
 
 ### 문서
