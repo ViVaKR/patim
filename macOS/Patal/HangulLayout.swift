@@ -13,7 +13,7 @@ enum LayoutName: String {
     case HAN3_P3 = "InputmethodHan3P3"
     case HAN3_SHIN_P2 = "InputmethodHan3ShinP2"
     case HAN3_SHIN_PCS = "InputmethodHan3ShinPCS"
-    case HAN3_CHEONJIIN = "InputmethodHan3Cheonjiin"
+    case HAN3_GUGUNG = "InputmethodHan3Gugung"
 }
 
 /// 자판 생성 핵심 코드 s
@@ -25,8 +25,8 @@ func createLayoutInstance(name: LayoutName) -> HangulAutomata {
         return Han3ShinP2Layout()
     case .HAN3_SHIN_PCS:
         return Han3ShinPcsLayout()
-    case .HAN3_CHEONJIIN:
-        return Han3CheonjiinLayout()
+    case .HAN3_GUGUNG:
+        return Han3GugungLayout()
     }
 }
 

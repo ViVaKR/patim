@@ -2,11 +2,11 @@ import Testing
 
 @testable import Patal
 
-@Suite("천지인 세벌식 자판 시험", .serialized)
-struct Han3CheonjiinTests {
+@Suite("구궁 자판 시험", .serialized)
+struct Han3GugungTests {
     /// 글쇠를 차례로 넣고, 확정된 글자와 남은 조합을 이어 돌려준다
     private func typed(_ keys: String) -> String {
-        let processor = HangulProcessor(layout: createLayoutInstance(name: LayoutName.HAN3_CHEONJIIN))
+        let processor = HangulProcessor(layout: createLayoutInstance(name: LayoutName.HAN3_GUGUNG))
         var out = ""
         for key in keys {
             processor.rawChar = String(key)
@@ -45,7 +45,7 @@ struct Han3CheonjiinTests {
 
     @Test("백스페이스는 친 타수만큼 되돌아간다")
     func backspace() {
-        let processor = HangulProcessor(layout: createLayoutInstance(name: LayoutName.HAN3_CHEONJIIN))
+        let processor = HangulProcessor(layout: createLayoutInstance(name: LayoutName.HAN3_GUGUNG))
         for key in ["u", "u", "r", "r"] {
             processor.rawChar = key
             _ = processor.한글조합()

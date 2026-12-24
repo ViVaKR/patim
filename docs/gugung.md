@@ -1,4 +1,12 @@
-# 천지인 세벌식 (실험)
+# 가판 구궁 · Gapan Gugung
+
+**글자를 익히는 틀** — *A frame for learning letters*
+
+> 구궁(九宮)은 '아홉 칸'을 뜻합니다. 두 손이 저마다 3×3 칸 위에서, 똑같은 차례로 자음을 칩니다.
+
+> Gugung (九宮) means “nine squares”: each hand types consonants on a 3×3 grid, in the same order on both sides.
+
+![구궁 자판표](assets/gugung/keymap-gugung.png)
 
 오른손은 첫소리, 왼손은 받침과 홀소리입니다. 양손 자음은 같은 순서(ㄱㄴㄷ / ㅂㅅㅈ / ㅇㅁㅎ)입니다.
 

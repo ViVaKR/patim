@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### 추가
+
+- 실험 자판 `가판 구궁`(Gapan Gugung): 양손 3×3 자음 배열. 안내 `docs/gugung.md`
+
 ### 문서
 
 - 설치 문제 해결법과 방점 글꼴 안내를 `README.md`에 옮김

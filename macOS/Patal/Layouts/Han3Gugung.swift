@@ -1,8 +1,8 @@
 //
-//  Han3Cheonjiin.swift
+//  Han3Gugung.swift
 //  Patal
 //
-//  천지인 세벌식 (실험)
+//  구궁 (실험)
 //
 
 import Foundation
@@ -14,7 +14,7 @@ import Foundation
 ///     Z ㅇ  X ㅁ  C ㅎ   V ㅗ  B ㅜ      M ㅇ  , ㅁ  . ㅎ
 ///
 /// 왼손은 받침과 홀소리, 오른손은 첫소리. H 는 쉼표, N 은 마침표.
-struct Han3CheonjiinLayout: HangulAutomata {
+struct Han3GugungLayout: HangulAutomata {
     let availableTraits: Set<LayoutTrait> = [.글자단위삭제, .빠른마침표, .옵션라틴, .ESC라틴]
     var traits: Set<LayoutTrait> = []
 
