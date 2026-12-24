@@ -10,7 +10,7 @@
 ![macOS](https://img.shields.io/badge/macOS-12.0%2B-333333)
 ![license](https://img.shields.io/badge/license-BSD--2--Clause-5b8a6b)
 
-[설치](#-설치) · [자판표](#-자판표) · [옛한글](#-옛한글) · [변경 기록](CHANGELOG.md) · [타자 연습](https://writer.or.kr/taja)
+[설치](#-설치) · [자판표](#-자판표) · [옛한글](#-옛한글) · [변경 기록](CHANGELOG.md) · [타자 연습](https://writer.or.kr/Taja)
 
 </div>
 
@@ -23,7 +23,7 @@
 | **옛 낱자** | 첫소리 31개, 끝소리 7개를 더했습니다. |
 | **방점** | 거성과 상성을 `Shift` 한 번으로 찍습니다. |
 | **자판표 창** | 글을 쓰면서 곁에 띄워 두고 봅니다. |
-| **타자 연습** | 입력 메뉴에서 바로 [훈련장](https://writer.or.kr/taja)으로 갑니다. |
+| **타자 연습** | 입력 메뉴에서 바로 [훈련장](https://writer.or.kr/Taja)으로 갑니다. |
 
 ## 📦 설치
 
