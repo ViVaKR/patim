@@ -70,7 +70,7 @@ KeyEvent → InputController → KeyCodeMapper → HangulProcessor → Compositi
 
 ## 옛한글 (신세벌 P2)
 
-낱자와 글쇠 전체 표는 `docs/old-hangul.md`에 있다. 첫소리 31개, 끝소리 7개, 방점 2개.
+낱자와 글쇠 전체 표는 `docs/old-hangul.md`에 있다. 첫소리 32개, 끝소리 7개, 방점 2개.
 
 - 글쇠표: `Han3ShinP2.swift`의 `_옛첫소리`, `_옛끝소리`, `_방점`. `has아래아`일 때만 적용
 - 여러 글쇠 낱자는 누른 글쇠를 이어 붙인 문자열(`";nk"`)로 찾는다. 중간 단계(`";n"`)에서 조합이 이어지는지 확인한다.

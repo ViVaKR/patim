@@ -37,6 +37,7 @@ struct OldHangulTests {
             ("pj", UInt32(0x1157)),
             ("hh", UInt32(0x1114)),
             ("yj", UInt32(0x111B)),
+            ("yy", UInt32(0x1119)),
             ("ij", UInt32(0x111D)),
             (";k", UInt32(0x111E)),
             (";u", UInt32(0x1120)),

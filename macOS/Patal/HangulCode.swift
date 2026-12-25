@@ -130,6 +130,7 @@ enum 초성: unichar {
     case 순경음피읖 = 0x1157
     case 쌍니은 = 0x1114
     case 순경음리을 = 0x111B
+    case 쌍리을 = 0x1119
     case 순경음미음 = 0x111D
     case 비읍기역 = 0x111E
     case 비읍디귿 = 0x1120

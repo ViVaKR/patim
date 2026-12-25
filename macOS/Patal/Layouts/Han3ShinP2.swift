@@ -489,6 +489,7 @@ struct Han3ShinP2Layout: HangulAutomata {
         "pj": .순경음피읖,
         "hh": .쌍니은,
         "yj": .순경음리을,
+        "yy": .쌍리을,
         "ij": .순경음미음,
         ";k": .비읍기역,
         ";u": .비읍디귿,
