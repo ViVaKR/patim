@@ -90,7 +90,7 @@ KeyEvent → InputController → KeyCodeMapper → HangulProcessor → Compositi
 `OptionMenu.swift`에 있으며 신세벌 P2에서만 보인다.
 
 - `자판표 보기/닫기`: `KeymapPanel`이 `Layouts/keymap-shin-p2.png`를 띄운다. 입력 중인 앱의 포커스를 가져오지 않아야 한다.
-- `타자 연습 (P2)`: https://writer.or.kr/taja 열기
+- `타자 연습 (P2)`: https://writer.or.kr/Taja 열기
 
 ## 소스 코드 위치
 

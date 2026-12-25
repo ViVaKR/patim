@@ -37,7 +37,7 @@
 **익히기 도구** (신세벌식 P2)
 
 - 입력 메뉴 `자판표 보기/닫기`: 입력 중인 창의 포커스를 빼앗지 않는 자판표 창
-- 입력 메뉴 `타자 연습 (P2)`: [writer.or.kr/taja](https://writer.or.kr/taja) 열기
+- 입력 메뉴 `타자 연습 (P2)`: [writer.or.kr/taja](https://writer.or.kr/Taja) 열기
 - `script/yethangul.sh`: 옛 낱자에 가까운 소리를 macOS `say`로 듣기
 
 ### 변경

@@ -72,7 +72,7 @@ class OptionMenu {
 
 extension InputController {
     @objc func openTypingPractice(_ sender: Any?) {
-        guard let url = URL(string: "https://writer.or.kr/taja") else { return }
+        guard let url = URL(string: "https://writer.or.kr/Taja") else { return }
         DispatchQueue.main.async {
             NSWorkspace.shared.open(url)
         }
