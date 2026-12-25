@@ -1,0 +1,301 @@
+diff --git a/docs/cheonjiin.md b/docs/cheonjiin.md
+new file mode 100644
+index 0000000..d92d8f8
+--- /dev/null
++++ b/docs/cheonjiin.md
+@@ -0,0 +1,16 @@
++# 천지인 세벌식 (실험)
++
++오른손은 첫소리, 왼손은 받침과 홀소리입니다. 양손 자음은 같은 순서(ㄱㄴㄷ / ㅂㅅㅈ / ㅇㅁㅎ)입니다.
++
++| 왼손 받침 | 왼손 홀소리 | 오른손 첫소리 |
++|---|---|---|
++| Q ㄱ · W ㄴ · E ㄷ | R ㅓ · T ㅣ | U ㄱ · I ㄴ · O ㄷ |
++| A ㅂ · S ㅅ · D ㅈ | F ㅏ · G ㅡ | J ㅂ · K ㅅ · L ㅈ |
++| Z ㅇ · X ㅁ · C ㅎ | V ㅗ · B ㅜ | M ㅇ · , ㅁ · . ㅎ |
++
++- 두 번 치기: ㄱ→ㅋ, ㄷ→ㅌ, ㅂ→ㅍ, ㅈ→ㅊ, ㄴ→ㄹ, ㅏ→ㅑ, ㅓ→ㅕ, ㅗ→ㅛ, ㅜ→ㅠ
++- 이어 치기: ㅐ(ㅏㅣ) ㅔ(ㅓㅣ) ㅒ(ㅏㅏㅣ) ㅖ(ㅓㅓㅣ) ㅘ(ㅗㅏ) ㅙ(ㅗㅏㅣ) ㅚ(ㅗㅣ) ㅝ(ㅜㅓ) ㅞ(ㅜㅓㅣ) ㅟ(ㅜㅣ) ㅢ(ㅡㅣ)
++- 겹받침: 낱자를 차례로 칩니다. ㄺ = ㄴㄴㄱ (`wwq`)
++- 된소리: 윗글쇠. 첫소리 ㄲㄸㅃㅆㅉ, 받침 ㄲㅆ (ㅆ은 `ss`도 됨)
++- 쉼표 `H`, 마침표 `N`
++- 옛한글과 기호 확장은 없습니다.
+diff --git a/macOS/Patal/HangulLayout.swift b/macOS/Patal/HangulLayout.swift
+index 9498e5f..f2614f3 100644
+--- a/macOS/Patal/HangulLayout.swift
++++ b/macOS/Patal/HangulLayout.swift
+@@ -13,6 +13,7 @@ enum LayoutName: String {
+     case HAN3_P3 = "InputmethodHan3P3"
+     case HAN3_SHIN_P2 = "InputmethodHan3ShinP2"
+     case HAN3_SHIN_PCS = "InputmethodHan3ShinPCS"
++    case HAN3_CHEONJIIN = "InputmethodHan3Cheonjiin"
+ }
+ 
+ /// 자판 생성 핵심 코드 s
+@@ -24,6 +25,8 @@ func createLayoutInstance(name: LayoutName) -> HangulAutomata {
+         return Han3ShinP2Layout()
+     case .HAN3_SHIN_PCS:
+         return Han3ShinPcsLayout()
++    case .HAN3_CHEONJIIN:
++        return Han3CheonjiinLayout()
+     }
+ }
+ 
+diff --git a/macOS/Patal/Info.plist b/macOS/Patal/Info.plist
+index 5889954..02faeb6 100644
+--- a/macOS/Patal/Info.plist
++++ b/macOS/Patal/Info.plist
+@@ -80,6 +80,34 @@
+ 				<key>tsInputModeScriptKey</key>
+ 				<string>smKorean</string>
+ 			</dict>
++			<key>InputmethodHan3Cheonjiin</key>
++			<dict>
++				<key>TISIconIsTemplate</key>
++				<true/>
++				<key>TISIconLabels</key>
++				<dict>
++					<key>Primary</key>
++					<string>천</string>
++				</dict>
++				<key>TISInputSourceID</key>
++				<string>kr.writer.inputmethod.Gapan.cheonjiin</string>
++				<key>TISIntendedLanguage</key>
++				<string>ko</string>
++				<key>tsInputModeAlternateMenuIconFileKey</key>
++				<string>han3-shin-p2.png</string>
++				<key>tsInputModeDefaultStateKey</key>
++				<false/>
++				<key>tsInputModeIsVisibleKey</key>
++				<true/>
++				<key>tsInputModeMenuIconFileKey</key>
++				<string>han3-shin-p2.png</string>
++				<key>tsInputModePaletteIconFileKey</key>
++				<string>han3-shin-p2.png</string>
++				<key>tsInputModePrimaryInScriptKey</key>
++				<true/>
++				<key>tsInputModeScriptKey</key>
++				<string>smKorean</string>
++			</dict>
+ 			<key>InputmethodHan3ShinPCS</key>
+ 			<dict>
+ 				<key>TISIconIsTemplate</key>
+@@ -114,6 +142,7 @@
+ 			<string>InputmethodHan3P3</string>
+ 			<string>InputmethodHan3ShinP2</string>
+ 			<string>InputmethodHan3ShinPCS</string>
++			<string>InputmethodHan3Cheonjiin</string>
+ 		</array>
+ 	</dict>
+ 	<key>NSPrincipalClass</key>
+diff --git a/macOS/Patal/Layouts/Han3Cheonjiin.swift b/macOS/Patal/Layouts/Han3Cheonjiin.swift
+new file mode 100644
+index 0000000..a493584
+--- /dev/null
++++ b/macOS/Patal/Layouts/Han3Cheonjiin.swift
+@@ -0,0 +1,107 @@
++//
++//  Han3Cheonjiin.swift
++//  Patal
++//
++//  천지인 세벌식 (실험)
++//
++
++import Foundation
++
++/// 양손 자음을 같은 3x3 순서로 놓고, 두 번 치거나 이어 쳐서 나머지 낱자를 만든다.
++///
++///     Q ㄱ  W ㄴ  E ㄷ   R ㅓ  T ㅣ      U ㄱ  I ㄴ  O ㄷ
++///     A ㅂ  S ㅅ  D ㅈ   F ㅏ  G ㅡ      J ㅂ  K ㅅ  L ㅈ
++///     Z ㅇ  X ㅁ  C ㅎ   V ㅗ  B ㅜ      M ㅇ  , ㅁ  . ㅎ
++///
++/// 왼손은 받침과 홀소리, 오른손은 첫소리. H 는 쉼표, N 은 마침표.
++struct Han3CheonjiinLayout: HangulAutomata {
++    let availableTraits: Set<LayoutTrait> = [.글자단위삭제, .빠른마침표, .옵션라틴, .ESC라틴]
++    var traits: Set<LayoutTrait> = []
++
++    private static let _chosungMap: [String: 초성] = [
++        "u": .기역,
++        "i": .니은,
++        "o": .디귿,
++        "j": .비읍,
++        "k": .시옷,
++        "l": .지읒,
++        "m": .이응,
++        ",": .미음,
++        ".": .히읗,
++        "uu": .키읔,
++        "ii": .리을,
++        "oo": .티긑,
++        "jj": .피읖,
++        "ll": .치읓,
++        "U": .쌍기역,
++        "O": .쌍디귿,
++        "J": .쌍비읍,
++        "K": .쌍시옷,
++        "L": .쌍지읒,
++    ]
++    var chosungMap: [String: 초성] { Self._chosungMap }
++
++    private static let _jungsungMap: [String: 중성] = [
++        "r": .어,
++        "f": .아,
++        "v": .오,
++        "t": .이,
++        "g": .으,
++        "b": .우,
++        "rr": .여,
++        "ff": .야,
++        "vv": .요,
++        "bb": .유,
++        "ft": .애,
++        "rt": .에,
++        "fft": .얘,
++        "rrt": .예,
++        "vf": .와,
++        "vft": .왜,
++        "vt": .외,
++        "br": .워,
++        "brt": .웨,
++        "bt": .위,
++        "gt": .의,
++    ]
++    var jungsungMap: [String: 중성] { Self._jungsungMap }
++
++    private static let _jongsungMap: [String: 종성] = [
++        "q": .기역,
++        "w": .니은,
++        "e": .디귿,
++        "a": .비읍,
++        "s": .시옷,
++        "d": .지읒,
++        "z": .이응,
++        "x": .미음,
++        "c": .히흫,
++        "qq": .키읔,
++        "ww": .리을,
++        "ee": .티긑,
++        "aa": .피읖,
++        "dd": .치읓,
++        "Q": .쌍기역,
++        "S": .쌍시옷,
++        "ss": .쌍시옷,
++        "qs": .기역시옷,
++        "wd": .니은지읒,
++        "wc": .니은히읗,
++        "wwq": .리을기역,
++        "wwx": .리을미음,
++        "wwa": .리을비읍,
++        "wws": .리을시옷,
++        "wwe": .리을티긑,
++        "wwee": .리을티긑,
++        "wwaa": .리을피읖,
++        "wwc": .리을히읗,
++        "as": .비읍시옷,
++    ]
++    var jongsungMap: [String: 종성] { Self._jongsungMap }
++
++    private static let _nonSyllableMap: [String: String] = [
++        "h": ",",
++        "n": ".",
++    ]
++    var nonSyllableMap: [String: String] { Self._nonSyllableMap }
++}
+diff --git a/macOS/Patal/Util.swift b/macOS/Patal/Util.swift
+index cf76835..6c5836f 100644
+--- a/macOS/Patal/Util.swift
++++ b/macOS/Patal/Util.swift
+@@ -78,6 +78,8 @@ func getInputLayoutID(id: String) -> LayoutName {
+         return LayoutName.HAN3_SHIN_P2
+     case "kr.writer.inputmethod.Gapan.shin3-pcs":
+         return LayoutName.HAN3_SHIN_PCS
++    case "kr.writer.inputmethod.Gapan.cheonjiin":
++        return LayoutName.HAN3_CHEONJIIN
+ 
+     default:
+         return LayoutName.HAN3_SHIN_PCS
+diff --git a/macOS/PatalTests/Processors/Han3CheonjiinTests.swift b/macOS/PatalTests/Processors/Han3CheonjiinTests.swift
+new file mode 100644
+index 0000000..b8dc35d
+--- /dev/null
++++ b/macOS/PatalTests/Processors/Han3CheonjiinTests.swift
+@@ -0,0 +1,61 @@
++import Testing
++
++@testable import Patal
++
++@Suite("천지인 세벌식 자판 시험", .serialized)
++struct Han3CheonjiinTests {
++    /// 글쇠를 차례로 넣고, 확정된 글자와 남은 조합을 이어 돌려준다
++    private func typed(_ keys: String) -> String {
++        let processor = HangulProcessor(layout: createLayoutInstance(name: LayoutName.HAN3_CHEONJIIN))
++        var out = ""
++        for key in keys {
++            processor.rawChar = String(key)
++            if !processor.verifyCombosable(processor.rawChar) {
++                out += processor.flushCommit().joined()
++                continue
++            }
++            _ = processor.한글조합()
++            if let done = processor.완성 {
++                out += done
++                processor.clearBuffers()
++            }
++        }
++        processor.clearBuffers()
++        return out + processor.flushCommit().joined()
++    }
++
++    @Test(
++        "글쇠 순서대로 글자가 된다",
++        arguments: [
++            ("mfwirrz.fkrtmvv", "안녕하세요"),
++            ("ufquf", "각가"),
++            ("uvvuf", "교가"),
++            ("uubt", "퀴"),
++            ("mvft", "왜"),
++            ("mgt", "의"),
++            ("iifwwq", "랅"),
++            ("ufwwee", "갍"),
++            ("mfss", "았"),
++            ("Ufc", "깧"),
++            ("mfhmfn", "아,아."),
++        ])
++    func compose(keys: String, expected: String) {
++        #expect(typed(keys) == expected)
++    }
++
++    @Test("백스페이스는 친 타수만큼 되돌아간다")
++    func backspace() {
++        let processor = HangulProcessor(layout: createLayoutInstance(name: LayoutName.HAN3_CHEONJIIN))
++        for key in ["u", "u", "r", "r"] {
++            processor.rawChar = key
++            _ = processor.한글조합()
++        }
++        #expect(processor.getComposed() == "켜")
++        _ = processor.applyBackspace()
++        #expect(processor.getComposed() == "커")
++        _ = processor.applyBackspace()
++        #expect(processor.getComposed() == "ㅋ")
++        _ = processor.applyBackspace()
++        #expect(processor.getComposed() == "ㄱ")
++    }
++}
+diff --git a/macOS/Resource/en.lproj/InfoPlist.strings b/macOS/Resource/en.lproj/InfoPlist.strings
+index 9a2a185..dc37c34 100644
+--- a/macOS/Resource/en.lproj/InfoPlist.strings
++++ b/macOS/Resource/en.lproj/InfoPlist.strings
+@@ -11,3 +11,4 @@ CFBundleDisplayName = "Gapan Input Method";
+ InputmethodHan3P3 = "Gapan 3P";
+ InputmethodHan3ShinP2 = "Gapan Shin3P2";
+ InputmethodHan3ShinPCS = "Gapan Shin3PCS";
++InputmethodHan3Cheonjiin = "Gapan Cheonjiin";
+diff --git a/macOS/Resource/ko.lproj/InfoPlist.strings b/macOS/Resource/ko.lproj/InfoPlist.strings
+index 503ee8a..1d701ab 100644
+--- a/macOS/Resource/ko.lproj/InfoPlist.strings
++++ b/macOS/Resource/ko.lproj/InfoPlist.strings
+@@ -11,3 +11,4 @@ CFBundleDisplayName = "가판 입력기";
+ InputmethodHan3P3 = "가판 세벌식P";
+ InputmethodHan3ShinP2 = "가판 신세벌식P2";
+ InputmethodHan3ShinPCS = "가판 신세벌식PCS";
++InputmethodHan3Cheonjiin = "가판 천지인세벌식";
